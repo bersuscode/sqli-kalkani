@@ -1,0 +1,41 @@
+Query,Label
+admin' OR '1'='1,1
+' OR 1=1 --,1
+x' or 'a'='a,1
+1; DROP TABLE users--,1
+"' UNION SELECT username, password FROM users--",1
+"1' UNION ALL SELECT NULL,NULL,version()--",1
+1 AND SLEEP(5),1
+'; WAITFOR DELAY '0:0:5'--,1
+1' AND (SELECT COUNT(*) FROM information_schema.tables)>0--,1
+admin'--,1
+' OR ''=',1
+1 OR 2>1,1
+'; EXEC xp_cmdshell('dir')--,1
+"1' AND extractvalue(1,concat(0x7e,(SELECT user())))--",1
+"' AND 1=CONVERT(int,(SELECT @@version))--",1
+1; UPDATE users SET role='admin' WHERE id=1--,1
+""" OR ""1""=""1",1
+1' ORDER BY 10--,1
+' UNION SELECT table_name FROM information_schema.tables--,1
+"1 AND ASCII(SUBSTRING((SELECT password FROM users LIMIT 1),1,1))>64",1
+SELECT * FROM users WHERE id = 5,0
+SELECT name FROM products ORDER BY price,0
+select * from orders where total > 100,0
+O'Brien,0
+Ahmet Yılmaz,0
+berfin@gmail.com,0
+ankara cankaya,0
+05321234567,0
+INSERT INTO logs (msg) VALUES ('ok'),0
+UPDATE products SET stock = 10 WHERE id = 3,0
+SELECT COUNT(*) FROM customers,0
+kırmızı ayakkabı 38 numara,0
+How do I reset my password?,0
+SELECT title FROM books WHERE author = 'Orhan Pamuk',0
+2026-12-26,0
+iphone 15 pro max,0
+DELETE FROM cart WHERE user_id = 42,0
+SELECT AVG(salary) FROM employees GROUP BY dept,0
+merhaba dünya,0
+Rock and Roll,0

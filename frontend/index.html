@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQLi Kalkanı – Makine Öğrenmesiyle SQL Injection Tespiti</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">🛡️</span> SQLi Kalkanı</div>
+  <nav>
+    <button class="tab active" data-screen="input">1 · Girdi Analiz</button>
+    <button class="tab" data-screen="result">2 · Analiz Sonuç</button>
+    <button class="tab" data-screen="perf">3 · Model Performans</button>
+    <button class="tab" data-screen="history">4 · Analiz Geçmişi</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 4.1 Girdi Analiz -->
+  <section id="screen-input" class="screen active">
+    <h1>Sorgu Analizi</h1>
+    <p class="muted">Bir form alanına girilen değeri veya SQL sorgusunu yazın. Yazarken anlık ön değerlendirme yapılır;
+      tam analiz için butona basın.</p>
+    <div id="input-wrap" class="input-wrap risk-low">
+      <textarea id="query" rows="5" placeholder="Örn: admin' OR '1'='1"></textarea>
+      <div id="live" class="live">
+        <span id="live-icon">✅</span>
+        <span id="live-text">Henüz girdi yok</span>
+      </div>
+    </div>
+    <div class="row">
+      <button id="analyze-btn" class="primary">🔍 Tam Analizi Başlat</button>
+      <label class="toggle"><input type="checkbox" id="sound"> Sesli alarm</label>
+    </div>
+    <div class="examples">
+      <span class="muted">Örnekler:</span>
+      <button class="chip">admin' OR '1'='1</button>
+      <button class="chip">1; DROP TABLE users--</button>
+      <button class="chip">' UNION SELECT username, password FROM users--</button>
+      <button class="chip">1 AND SLEEP(5)</button>
+      <button class="chip">SELECT name FROM products WHERE id = 7</button>
+      <button class="chip">Ahmet Yılmaz</button>
+    </div>
+  </section>
+
+  <!-- 4.2 Analiz Sonuç -->
+  <section id="screen-result" class="screen">
+    <h1>Analiz Sonucu</h1>
+    <div id="result-empty" class="muted">Henüz analiz yapılmadı. "Girdi Analiz" ekranından bir sorgu analiz edin.</div>
+    <div id="result" class="hidden">
+      <div id="verdict" class="verdict"></div>
+      <div class="cards">
+        <div class="card"><div class="k">Modelin güveni</div><div id="r-conf" class="v"></div>
+          <div class="bar"><div id="r-conf-bar"></div></div></div>
+        <div class="card"><div class="k">Tehlike ciddiyeti</div><div id="r-sev" class="v"></div>
+          <div id="r-sev-dots" class="dots"></div></div>
+        <div class="card"><div class="k">SQLi olasılığı</div><div id="r-prob" class="v"></div></div>
+        <div class="card"><div class="k">Model / süre</div><div id="r-model" class="v small"></div></div>
+      </div>
+      <h2>Sorgu (şüpheli kısımlar işaretli)</h2>
+      <pre id="r-query" class="query-view"></pre>
+      <h2>Şüpheli sayılan unsurlar</h2>
+      <table class="table"><thead><tr><th>Unsur</th><th>Eşleşen metin</th><th>Tehlike</th><th>Açıklama</th></tr></thead>
+        <tbody id="r-hits"></tbody></table>
+      <div id="r-feat-wrap">
+        <h2>Modelin karara en çok etki eden karakter parçaları</h2>
+        <div id="r-feat" class="feat"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.3 Model Performans -->
+  <section id="screen-perf" class="screen">
+    <h1>Model Performans Paneli</h1>
+    <div id="best" class="best"></div>
+    <table class="table"><thead><tr>
+      <th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th>
+      <th>Yanlış alarm</th><th>Kontrol seti F1</th><th>Eğitim (sn)</th><th>Tahmin (ms/sorgu)</th></tr></thead>
+      <tbody id="perf-body"></tbody></table>
+    <div class="charts">
+      <div class="chart-box"><h2>Metrik karşılaştırması</h2><canvas id="chart" width="720" height="340"></canvas>
+        <div id="legend" class="legend"></div></div>
+      <div class="chart-box"><h2>En iyi modelin karışıklık matrisi</h2><div id="cm"></div></div>
+    </div>
+  </section>
+
+  <!-- 4.4 Analiz Geçmişi -->
+  <section id="screen-history" class="screen">
+    <h1>Analiz Geçmişi</h1>
+    <div class="row">
+      <input id="h-search" type="search" placeholder="Sorgularda ara...">
+      <select id="h-filter">
+        <option value="">Tümü</option>
+        <option value="sqli">Sadece SQL Injection</option>
+        <option value="safe">Sadece Güvenli</option>
+      </select>
+      <button id="h-clear" class="danger">🗑️ Geçmişi Temizle</button>
+    </div>
+    <p id="h-count" class="muted"></p>
+    <table class="table"><thead><tr><th>#</th><th>Tarih</th><th>Sorgu</th><th>Sonuç</th><th>Güven</th><th>Tehlike</th><th></th></tr></thead>
+      <tbody id="h-body"></tbody></table>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

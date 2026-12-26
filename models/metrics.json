@@ -1,0 +1,113 @@
+{
+  "best_model": "Lojistik Regresyon",
+  "reason": "Lojistik Regresyon, test setinde F1=0.9965 ile en iyi modeller arasında yer aldı (saldırıların %99.38'ini yakaladı, alarmlarının %99.91'i doğruydu). En iyi modellerin test F1 farkları binde birin altında olduğundan karar, veri setinde bulunmayan elle yazılmış 40 örnekten oluşan kontrol setine göre verildi: Lojistik Regresyon burada F1=1.000 ile en iyi genellemeyi gösterdi (Lineer SVM ile eşit kaldı; test setinde daha yüksek F1 verdiği için tercih edildi). Sorgu başına tahmin süresi 0.067 ms olduğundan gerçek zamanlı kullanıma da uygundur.",
+  "dataset_size": 30814,
+  "train_size": 24651,
+  "test_size": 6163,
+  "models": {
+    "Naive Bayes": {
+      "accuracy": 0.9436962518254097,
+      "precision": 0.8738773916438891,
+      "recall": 0.9893899204244032,
+      "f1": 0.9280530789964753,
+      "roc_auc": 0.99798788811774,
+      "false_positive_rate": 0.08279928223532428,
+      "confusion_matrix": [
+        [
+          3578,
+          323
+        ],
+        [
+          24,
+          2238
+        ]
+      ],
+      "inference_ms_per_query": 0.06524064579173747,
+      "train_seconds": 1.7439284001011401,
+      "control": {
+        "f1": 0.8780487804878049,
+        "recall": 0.9,
+        "accuracy": 0.875,
+        "n": 40
+      }
+    },
+    "Lojistik Regresyon": {
+      "accuracy": 0.9974038617556384,
+      "precision": 0.9991111111111111,
+      "recall": 0.9938107869142352,
+      "f1": 0.9964539007092199,
+      "roc_auc": 0.9994830045391794,
+      "false_positive_rate": 0.0005126890540886952,
+      "confusion_matrix": [
+        [
+          3899,
+          2
+        ],
+        [
+          14,
+          2248
+        ]
+      ],
+      "inference_ms_per_query": 0.06719318514110427,
+      "train_seconds": 1.9960658000782132,
+      "control": {
+        "f1": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0,
+        "n": 40
+      }
+    },
+    "Lineer SVM": {
+      "accuracy": 0.9970793444750933,
+      "precision": 0.9982238010657194,
+      "recall": 0.9938107869142352,
+      "f1": 0.9960124058484714,
+      "roc_auc": 0.9994620391379843,
+      "false_positive_rate": 0.0010253781081773904,
+      "confusion_matrix": [
+        [
+          3897,
+          4
+        ],
+        [
+          14,
+          2248
+        ]
+      ],
+      "inference_ms_per_query": 0.06749647895864624,
+      "train_seconds": 2.052006799960509,
+      "control": {
+        "f1": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0,
+        "n": 40
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.9974038617556384,
+      "precision": 0.9995551601423488,
+      "recall": 0.993368700265252,
+      "f1": 0.9964523281596452,
+      "roc_auc": 0.9997594078554751,
+      "false_positive_rate": 0.0002563445270443476,
+      "confusion_matrix": [
+        [
+          3900,
+          1
+        ],
+        [
+          15,
+          2247
+        ]
+      ],
+      "inference_ms_per_query": 0.07863392826437506,
+      "train_seconds": 3.2906033999752253,
+      "control": {
+        "f1": 0.9743589743589743,
+        "recall": 0.95,
+        "accuracy": 0.975,
+        "n": 40
+      }
+    }
+  }
+}
